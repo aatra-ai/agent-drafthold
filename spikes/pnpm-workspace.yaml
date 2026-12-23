@@ -1,8 +1,0 @@
-# Spikes are throwaway reference code with their own workspace and lockfile, so the root
-# install, `pnpm check`, CI and `pnpm audit` never include their dependencies (M0 Q4).
-packages:
-  - "*"
-# Only install releases at least 14 days old (minutes).
-minimumReleaseAge: 20160
-allowBuilds:
-  esbuild: true

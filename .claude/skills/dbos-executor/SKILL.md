@@ -33,4 +33,4 @@ description: How agent-drafthold uses DBOS (TypeScript SDK 5.6) for the executor
 - `await DBOS.startWorkflow(wf, { workflowID, queueName, enqueueOptions: { deduplicationID, queuePartitionKey, priority, delaySeconds } })(...args)`; same `workflowID` again returns the existing handle; another id with the same `deduplicationID` throws `DBOSQueueDuplicatedError`.
 - `DBOS.retrieveWorkflow(id).getResult()`, `DBOS.getWorkflowStatus(id)`, `DBOS.send/recv`, `DBOS.setEvent/getEvent`.
 - System tables: `dbos.workflow_status` (status, recovery_attempts, executor_id, queue_name), `dbos.operation_outputs` (step checkpoints).
-- Crash harness pattern proven in `spikes/s2-dbos/src/harness.ts`: spawn `node --import tsx` with `detached: true`, kill the process group with `process.kill(-pid, "SIGKILL")` on the `FAULT_REACHED <point>` line.
+- Crash harness pattern proven in spike S2: spawn `node --import tsx` with `detached: true`, kill the process group with `process.kill(-pid, "SIGKILL")` on the `FAULT_REACHED <point>` line.
