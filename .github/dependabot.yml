@@ -1,4 +1,5 @@
-# Minor and patch updates only, and only once a release is two weeks old. Major upgrades are planned by hand.version: 2
+# Minor and patch updates only, and only once a release is two weeks old. Major upgrades are planned by hand.
+version: 2
 updates:
   - package-ecosystem: npm
     directory: /
