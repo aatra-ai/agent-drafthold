@@ -1,6 +1,6 @@
 // M0 integration case 24: a fresh copy of the repository installs and passes pnpm check.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -37,7 +37,6 @@ describe("M0 repository", () => {
 
     const install = run("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"], copy);
     expect(install.status, install.out).toBe(0);
-    // Each spike package would get its own node_modules if the root workspace included it.
 
     const check = run("pnpm", ["check"], copy);
     expect(check.status, check.out).toBe(0);
