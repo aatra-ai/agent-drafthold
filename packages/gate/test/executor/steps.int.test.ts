@@ -212,6 +212,36 @@ describe("M10 executor steps", () => {
     });
   });
 
+  it("M20: an approval from before the sign-in, or a sign-in check that breaks, sends nothing", async () => {
+    const oauth = parseConfig(
+      yaml(up.url).replace("auth: { mode: none }", "auth: { mode: oauth, scopes: [issues], allow_private_network: true }"),
+      {},
+    );
+    for (const [thrown, code] of [
+      [new GateError("connection_changed", "x"), "connection_changed"],
+      [new Error("the database went away"), "connection_check_failed"],
+    ] as const) {
+      const id = await approved();
+      // Reserved without a sign-in: the approval has no sign-in number, which counts as number 0.
+      const r = await reserve(db.app, cfg(), "t", "acme", id);
+      if (r.kind !== "reserved") throw new Error("not reserved");
+      const asked: number[] = [];
+      const pool = Object.assign(
+        spyPool(async () => ({ content: [] })),
+        {
+          async prepare(_tenant: string, _upstream: string, generation: number) {
+            asked.push(generation);
+            throw thrown;
+          },
+        },
+      );
+      const out = await dispatch({ db: db.app, config: oauth, keyring: RING, pool, ...TELEMETRY }, "acme", id, r);
+      expect(out.outcome).toMatchObject({ status: "failed", error: { code, reason: "not_sent" } });
+      expect(asked).toEqual([0]);
+      expect(pool.calls).toBe(0);
+    }
+  });
+
   it("M10-20: record applies once; a replay changes nothing; errors with and without a reason are audited", async () => {
     const id = await approved();
     const r = await reserve(db.app, cfg(), "t", "acme", id);
