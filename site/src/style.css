@@ -56,7 +56,6 @@ nav a:hover{color:var(--text);background:var(--sunken)}
 .pill{display:inline-block;margin-bottom:20px;padding:6px 16px;border-radius:999px;background:var(--sunken);font-weight:600;font-size:.9375rem}
 nav .gh{margin-left:8px;background:var(--text);color:var(--bg);font-weight:650}
 nav .gh:hover{background:#fff;color:var(--bg)}
-.fine{margin-top:20px;color:var(--muted)}
 
 .ok{color:var(--success)}.no{color:var(--danger)}.hold{color:var(--warning)}
 .scene{display:grid;gap:12px;font-size:1rem}

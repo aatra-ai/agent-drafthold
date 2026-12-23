@@ -7,7 +7,6 @@
 **/.env.*
 .git
 docs
-spikes
 deploy
 scripts
 *.log

@@ -1,6 +1,6 @@
 // M0 integration case 24: a fresh copy of the repository installs and passes pnpm check.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -24,7 +24,7 @@ afterAll(() => {
 });
 
 describe("M0 repository", () => {
-  it("M0-24: a fresh copy installs from the lockfile and passes pnpm check; spikes are not installed or checked", () => {
+  it("M0-24: a fresh copy installs from the lockfile and passes pnpm check", () => {
     // Tracked and new (not ignored) files only, i.e. what a clone of this tree would contain.
     const files = run("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], REPO)
       .out.split("\0")
@@ -37,14 +37,8 @@ describe("M0 repository", () => {
 
     const install = run("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"], copy);
     expect(install.status, install.out).toBe(0);
-    // Each spike package would get its own node_modules if the root workspace included it.
-    const spikes = readdirSync(join(copy, "spikes"), { withFileTypes: true }).filter((d) => d.isDirectory());
-    expect(spikes.length).toBeGreaterThan(0);
-    for (const d of spikes) expect(existsSync(join(copy, "spikes", d.name, "node_modules")), d.name).toBe(false);
-    expect(existsSync(join(copy, "spikes", "node_modules"))).toBe(false);
 
     const check = run("pnpm", ["check"], copy);
     expect(check.status, check.out).toBe(0);
-    expect(check.out).not.toMatch(/spikes\//);
   }, 300_000);
 });
