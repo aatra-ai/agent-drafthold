@@ -214,7 +214,10 @@ describe("M10 executor steps", () => {
 
   it("M20: an approval from before the sign-in, or a sign-in check that breaks, sends nothing", async () => {
     const oauth = parseConfig(
-      yaml(up.url).replace("auth: { mode: none }", "auth: { mode: oauth, scopes: [issues], allow_private_network: true }"),
+      yaml(up.url).replace(
+        "auth: { mode: none }",
+        "auth: { mode: oauth, scopes: [issues], allow_private_network: true }",
+      ),
       {},
     );
     for (const [thrown, code] of [
