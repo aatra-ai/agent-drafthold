@@ -1,0 +1,52 @@
+# CI for agent-drafthold (M0 Q5). Third-party actions are pinned by commit SHA; the tag is in the comment.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Pull requests share one group per branch and cancel superseded runs. Each push gets its own group
+  # (keyed by commit), so no push to main is cancelled or dropped while pending.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # full history, so the secret scan covers every commit
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck, lint, unit tests with coverage
+        run: pnpm check
+      - name: Secret scan (gitleaks, pinned image)
+        run: pnpm secrets:scan
+      - name: Dependency audit
+        run: pnpm audit --audit-level=high
+      - name: Integration tests (with coverage of database code)
+        run: pnpm test:int:cov
+
+  image:
+    # M16 V11: build the release image and scan it (pinned Grype; see scripts/image-scan.mjs for the policy).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and scan the image
+        run: node scripts/image-scan.mjs

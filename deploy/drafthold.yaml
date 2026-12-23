@@ -1,0 +1,32 @@
+# Example config for the docker compose quickstart (M15). Secrets come from the environment (deploy/.env).
+# Full reference: docs/plan/02-high-level-design.md section 8.
+server:
+  public_url: ${PUBLIC_URL}
+  listen: 0.0.0.0:8080
+database_url: ${DATABASE_URL}
+
+worker:
+  # Keep this stable for each worker: after a restart, the executor resumes its own unfinished work by this id.
+  executor_id: gate-1
+
+agents:
+  # Your agent (Claude Code, Cursor, ...): it sends the token whose hash is here.
+  - { id: claude, tenant: demo, auth: { kind: bearer, token_hash: "${AGENT_TOKEN_HASH}" } }
+
+approvers:
+  # You, in the approval UI at ${PUBLIC_URL}/ui and the API.
+  - { id: you, tenant: demo, name: You, auth: { kind: bearer, token_hash: "${APPROVER_TOKEN_HASH}" } }
+
+upstreams:
+  # The demo issue tracker. Replace with your own MCP servers.
+  - { id: tracker, tenant: demo, transport: http, url: "http://demo-upstream:8091/mcp", auth: { mode: none }, trust: trusted }
+
+policies:
+  - id: no-deletes
+    match: { tool: tracker__delete_repo }
+    action: deny
+    reason: Deleting repositories is not allowed for agents
+  - id: reads-pass
+    match: { annotations: { readOnlyHint: true }, upstream_trust: trusted }
+    action: auto
+  # Everything else (writes) falls to the default: a draft that waits for your approval.

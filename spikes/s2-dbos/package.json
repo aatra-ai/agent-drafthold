@@ -1,0 +1,20 @@
+{
+  "name": "@spike/s2-dbos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pg:up": "docker run -d --name drafthold-s2-pg -e POSTGRES_PASSWORD=spike -p 127.0.0.1:5546:5432 postgres:17.7-alpine",
+    "check": "ITER=5 tsx src/harness.ts",
+    "pg:down": "docker rm -f drafthold-s2-pg"
+  },
+  "dependencies": {
+    "@dbos-inc/dbos-sdk": "^5.4.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  }
+}

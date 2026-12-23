@@ -1,0 +1,41 @@
+{
+  "name": "agent-drafthold-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p packages/shared-core/tsconfig.json && tsc -p packages/shared-ui/tsconfig.json && tsc -p packages/shared-audit-format/tsconfig.json && tsc -p packages/core/tsconfig.json && tsc -p packages/policy/tsconfig.json && tsc -p packages/ui/tsconfig.json && tsc -p packages/gate/tsconfig.json && tsc -p test/tsconfig.json",
+    "lint": "biome check packages test scripts site",
+    "test": "vitest run --project unit",
+    "test:cov": "vitest run --project unit --coverage",
+    "test:int": "vitest run --project int",
+    "test:int:cov": "vitest run --project unit --project int --coverage --coverage.include='packages/*/src/db/**' --coverage.include='packages/*/src/audit/**' --coverage.include='packages/gate/src/catalog/**' --coverage.include='packages/gate/src/connections/**' --coverage.include='packages/gate/src/policy/**' --coverage.include='packages/gate/src/server/**' --coverage.include='packages/gate/src/drafts/**' --coverage.include='packages/gate/src/api/**' --coverage.include='packages/gate/src/ui/**' --coverage.include='packages/ui/src/**' --coverage.include='packages/gate/src/executor/**' --coverage.include='packages/gate/src/reconcile/**' --coverage.include='packages/gate/src/notify/**' --coverage.include='packages/gate/src/cli/**' --coverage.include='packages/gate/src/ops/**' --coverage.include='packages/gate/src/telemetry/**' --coverage.exclude='packages/gate/src/cli/bin.ts' --coverage.exclude='packages/gate/src/ops/demo-upstream.ts' --coverage.exclude='packages/gate/src/ops/roles.ts' --coverage.exclude='packages/gate/src/ops/wake.ts' --coverage.exclude='packages/gate/src/telemetry/sdk.ts' --coverage.reportsDirectory=coverage/int",
+    "check": "pnpm typecheck && pnpm lint && pnpm test:cov",
+    "check:changed": "pnpm typecheck && pnpm lint && vitest run --project unit --changed",
+    "image:scan": "node scripts/image-scan.mjs",
+    "secrets:scan": "node scripts/secrets-scan.mjs",
+    "demo": "pnpm --filter @drafthold/gate demo",
+    "demo:try": "pnpm --filter @drafthold/gate demo:try",
+    "demo:decide": "pnpm --filter @drafthold/gate demo:decide",
+    "smoke:compose": "pnpm --filter @drafthold/gate smoke:compose",
+    "site": "node site/build.ts --serve",
+    "release-gate": "node scripts/release-gate.mjs",
+    "gates": "node scripts/gates.mjs",
+    "record:v9": "vitest run --project record --silent=false packages/gate/dev/v9-cassette.record.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.6",
+    "@changesets/cli": "^3.0.3",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "^24.19.2",
+    "@vitest/coverage-v8": "^5.1.0",
+    "axe-core": "4.14.0",
+    "fast-check": "^4.10.2",
+    "jsdom": "30.1.3",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.0"
+  }
+}

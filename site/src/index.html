@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drafthold: approve what your AI agent changes</title>
+<meta name="description" content="Drafthold sits between an AI agent and its tools. Reads go through. Writes wait until a person approves them. Open source and self-hosted.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="{{lightBg}}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{darkBg}}" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{{siteUrl}}/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Drafthold">
+<meta property="og:url" content="{{siteUrl}}/">
+<meta property="og:title" content="Drafthold: approve what your AI agent changes">
+<meta property="og:description" content="Reads go through. Writes wait until a person approves them. Open source and self-hosted.">
+<meta property="og:image" content="{{siteUrl}}/img/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drafthold by Aatra. Let your agent work. You approve what it changes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="hero.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{aatraSymbol}}
+<header class="top dark"><div class="wrap">
+<div class="lockup"><a class="brand" href="/">{{mark}}<span>Drafthold</span></a><a class="by" href="{{aatraUrl}}"><span>by</span> {{aatraLogo}}</a></div>
+<nav aria-label="Main"><a class="wide" href="#features">Features</a> <a class="wide" href="#uses">Use cases</a> <a href="{{githubUrl}}/tree/main/docs">Docs</a> <a class="gh" href="{{githubUrl}}">GitHub</a></nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<section class="hero dark" aria-labelledby="h-hero">
+<svg class="wing" aria-hidden="true" viewBox="0 60 336 48" preserveAspectRatio="none"><use href="#wing"/></svg>
+<div class="wrap">
+<div class="pitch">
+<p class="pill">Open source and self-hosted</p>
+<h1 id="h-hero">Let your agent work. You approve what it changes.</h1>
+<p class="lede">Drafthold holds every email, refund and edit your AI agent wants to make, until a person says yes.</p>
+<p class="actions"><a class="btn primary" href="{{githubUrl}}">Get it on GitHub</a> {{#demo}}<a class="btn" href="{{demoUrl}}">Try the demo</a>{{/demo}}{{^demo}}<a class="btn" href="#product">See the product</a>{{/demo}}</p>
+<p class="fine">Free under the MIT license</p>
+</div>
+
+<div class="scene" data-state="waiting">
+<div class="agent">
+<p class="who">Your agent</p>
+<p class="task">Refund order 1042 and tell the customer.</p>
+<ul>
+<li><span>Read order 1042</span><b class="ok">Passed</b></li>
+<li><span>Delete the customer</span><b class="no">Refused</b></li>
+<li><span>Email the customer</span><b class="mail">Waiting for you</b></li>
+</ul>
+</div>
+<div class="card">
+<h2>Send email</h2>
+<dl><div><dt>To</dt><dd>sam@example.com</dd></div><div><dt>Subject</dt><dd>Your refund for order 1042</dd></div></dl>
+<p class="body">Hi Sam, sorry the lamp arrived damaged. We have refunded the full amount.</p>
+<p class="result" role="status"></p>
+<p class="acts" hidden><button type="button" class="btn primary" data-do="approved">Approve</button> <button type="button" class="btn" data-do="rejected">Reject</button></p>
+<p class="acts again" hidden><button type="button" class="btn" data-do="waiting">Start again</button></p>
+</div>
+<p class="note">An example on this page. Nothing is sent.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="product" aria-labelledby="h-product">
+<h2 id="h-product">Every change your agent wants to make, in one inbox</h2>
+<p class="intro">You see the exact email, amount or statement before it runs. Approve it, fix it, ask for changes or say no.</p>
+<div class="stage"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/draft-dark.webp" width="2400" height="1520">
+<img src="img/draft-light.webp" width="2400" height="1520" loading="lazy" alt="The approval page for a held email. It shows the recipient, the subject and the text under the heading What will run. Beside it, under Your decision, are the buttons Approve, Edit then approve, Request changes and Reject.">
+</picture></div>
+</section>
+
+<section class="wrap" id="features" aria-labelledby="h-features">
+<h2 id="h-features">Stay in control without slowing down</h2>
+<ul class="features">
+<li><h3>Decide from anywhere</h3><p>Answer in two minutes or tomorrow, on your computer or your phone. The agent carries on with other work.</p></li>
+<li><h3>Fix it in place</h3><p>Change a word and approve, or send it back to the agent with a note.</p></li>
+<li><h3>Never sent twice</h3><p>A double click or a restart does not repeat an approved action. If the answer gets lost, you are asked to check.</p></li>
+<li><h3>Your rules</h3><p>You choose what passes, what waits and what is refused. No AI model decides.</p></li>
+<li><h3>Every decision on record</h3><p>See who asked, who approved and what happened, in a log you can check for changes.</p></li>
+<li><h3>On your own server</h3><p>Works with Claude Code and other MCP clients. Drafts stay in your own database.</p></li>
+</ul>
+</section>
+
+<section class="tint" id="uses" aria-labelledby="h-uses"><div class="wrap">
+<h2 id="h-uses">Put it in front of the tools that matter</h2>
+<div class="uses">
+<article><h3>Customer email</h3><p>Replies are ready when you are, and none leaves without you.</p>
+<ul><li>Read the mailbox<b class="ok">Passes</b></li><li>Send a reply<b class="hold">Waits</b></li><li>Delete mail<b class="no">Refused</b></li></ul></article>
+<article><h3>Invoices and refunds</h3><p>The agent prepares the money work. You release it.</p>
+<ul><li>Look up an invoice<b class="ok">Passes</b></li><li>Refund 40<b class="hold">Waits</b></li><li>Refund 5,000<b class="no">Refused</b></li></ul></article>
+<article><h3>Issues and code</h3><p>It reads and sorts by itself. You sign off what others will see.</p>
+<ul><li>Read an issue<b class="ok">Passes</b></li><li>Open a pull request<b class="hold">Waits</b></li><li>Merge it<b class="no">Refused</b></li></ul></article>
+<article><h3>Databases</h3><p>Questions get answers at once. Changes show you the full statement.</p>
+<ul><li>Count new orders<b class="ok">Passes</b></li><li>Update a price<b class="hold">Waits</b></li><li>Drop a table<b class="no">Refused</b></li></ul></article>
+</div>
+<p class="more">Ready-made rules: <a href="{{githubUrl}}/blob/main/docs/recipes/email.md">email</a> <a href="{{githubUrl}}/blob/main/docs/recipes/invoicing.md">invoicing</a> <a href="{{githubUrl}}/blob/main/docs/recipes/issue-tracker.md">issues and code</a> <a href="{{githubUrl}}/blob/main/docs/recipes/database.md">databases</a></p>
+</div></section>
+
+<section class="closing" id="start" aria-labelledby="h-close"><div class="wrap">
+<div><h2 id="h-close">Run your own in five minutes</h2>
+<p class="lede">You need Docker. It comes with a small example tool, so nothing real can change.</p>
+<p class="actions"><a class="btn primary" href="{{githubUrl}}/blob/main/docs/quickstart.md">Open the quickstart</a> <a class="btn" href="{{githubUrl}}">Star it on GitHub</a></p></div>
+<pre tabindex="0" role="region" aria-label="Commands to run Drafthold"><code>git clone {{githubUrl}}
+cd agent-drafthold
+deploy/quickstart.sh
+docker compose -f deploy/docker-compose.yml up --build</code></pre>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+<p>Made with <span class="heart" role="img" aria-label="love">&hearts;</span> by <a class="aatra-link" href="{{aatraUrl}}">{{aatraLogo}}</a></p>
+<nav aria-label="Footer"><a href="{{githubUrl}}">Source code</a> <a href="{{githubUrl}}/tree/main/docs">Documentation</a> <a href="{{githubUrl}}/releases">What's new</a> <a href="{{githubUrl}}/issues/new/choose">Report a problem</a> <a href="{{githubUrl}}/blob/main/LICENSE">Licence</a> {{#demo}}<a href="{{demoUrl}}">Demo</a>{{/demo}}</nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "agent-drafthold",
+  "version": "0.0.1",
+  "description": "Drafthold: pull requests for your agent's writes. A self-hosted MCP approval layer (in development, placeholder release).",
+  "keywords": ["mcp", "model-context-protocol", "ai-agents", "human-in-the-loop", "approval", "audit", "drafthold"],
+  "homepage": "https://drafthold.com",
+  "license": "MIT",
+  "author": "Aatra",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "publishConfig": { "access": "public" }
+}

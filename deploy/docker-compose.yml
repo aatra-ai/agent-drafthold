@@ -1,0 +1,81 @@
+# agent-drafthold quickstart (M15 D12): Postgres, migrations, the demo tenant, a demo upstream and the gate.
+#   deploy/quickstart.sh            creates deploy/.env with fresh secrets and prints your tokens
+#   docker compose -f deploy/docker-compose.yml up --build
+# Then point your agent at http://localhost:8080/mcp and open http://localhost:8080/ui.
+name: drafthold
+
+x-gate: &gate
+  build: { context: .., dockerfile: deploy/Dockerfile }
+  image: agent-drafthold:local
+  # Values come from deploy/.env (created by deploy/quickstart.sh); nothing secret is written here.
+  environment:
+    # The app login (not a superuser, so tenant isolation applies); see deploy/initdb.
+    DATABASE_URL: postgres://drafthold_app:${APP_DB_PASSWORD:?run deploy/quickstart.sh first}@postgres:5432/drafthold?sslmode=disable
+    DRAFTHOLD_CONFIG: /config/drafthold.yaml
+    GATE_ENCRYPTION_KEY: ${GATE_ENCRYPTION_KEY:?run deploy/quickstart.sh first}
+    PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+    AGENT_TOKEN_HASH: ${AGENT_TOKEN_HASH:?run deploy/quickstart.sh first}
+    APPROVER_TOKEN_HASH: ${APPROVER_TOKEN_HASH:?run deploy/quickstart.sh first}
+  volumes:
+    - ./drafthold.yaml:/config/drafthold.yaml:ro
+
+services:
+  postgres:
+    image: postgres:17.11-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run deploy/quickstart.sh first}
+      POSTGRES_DB: drafthold
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run deploy/quickstart.sh first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d drafthold"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *gate
+    # Migrations run as the database owner; everything else uses the app login.
+    environment:
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:?run deploy/quickstart.sh first}@postgres:5432/drafthold?sslmode=disable
+    volumes: []
+    command: ["migrate"]
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: "no"
+
+  tenant:
+    <<: *gate
+    image: agent-drafthold:local
+    command: ["tenant", "add", "demo", "--name", "Demo"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: "no"
+
+  demo-upstream:
+    <<: *gate
+    image: agent-drafthold:local
+    command: ["demo-upstream", "--host", "0.0.0.0", "--port", "8091"]
+    # The demo server needs none of the gate's secrets.
+    environment: {}
+    volumes: []
+
+  gate:
+    <<: *gate
+    image: agent-drafthold:local
+    command: ["all"]
+    ports: ["127.0.0.1:${DRAFTHOLD_PORT:-8080}:8080"]
+    depends_on:
+      tenant: { condition: service_completed_successfully }
+      demo-upstream: { condition: service_started }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/readyz >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      start_period: 20s
+    restart: unless-stopped
+    # Longer than the gate's 8 s drain, so shutdown finishes before Docker kills it.
+    stop_grace_period: 20s
+
+volumes:
+  pgdata:

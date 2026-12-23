@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.ts|*.tsx) pnpm -s biome check --write \"$f\" >/dev/null 2>&1 || pnpm -s biome check \"$f\" 1>&2 ;; esac; exit 0" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "out=$(pnpm -s check:changed 2>&1) || { echo \"$out\" | tail -40 1>&2; exit 2; }" }
+        ]
+      }
+    ]
+  }
+}

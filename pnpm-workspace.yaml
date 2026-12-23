@@ -1,0 +1,14 @@
+packages:
+  - packages/*
+# Only install releases at least 14 days old (minutes).
+minimumReleaseAge: 20160
+allowBuilds:
+  esbuild: true
+  # Optional native add-ons pulled in by testcontainers (ssh2, docker-modem); not needed.
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
+# Patched versions of transitive dependencies (audit of 23 Dec 2026). Drop a line once its parent asks for it.
+overrides:
+  cross-spawn: 7.1.2 # GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (Windows only; via the MCP client)
+  vite: 8.3.8 # GHSA-p4f5-76q4-ffq7 (tests only; via vitest)

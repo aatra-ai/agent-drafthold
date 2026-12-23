@@ -1,0 +1,16 @@
+# gitleaks config: the default rules, minus build output, dependencies and caches.
+title = "agent-drafthold"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Dependencies, build output, caches and the lockfile (integrity hashes)"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)coverage/''',
+  '''(^|/)dist/''',
+  '''(^|/)\.vitest/''',
+  '''(^|/)\.git/''',
+  '''(^|/)pnpm-lock\.yaml$''',
+]

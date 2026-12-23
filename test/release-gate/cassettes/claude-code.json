@@ -1,0 +1,180 @@
+{
+  "recorded_with": "2.1.332 (Claude Code)",
+  "model": "sonnet",
+  "recorded_at": "2026-11-28T13:26:55.069Z",
+  "draft": "d_dOv69RSHhfeYzTXGf45lfH",
+  "exchanges": [
+    {
+      "session": 1,
+      "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "headers": {
+          "accept": "application/json, text/event-stream",
+          "content-type": "application/json",
+          "mcp-protocol-version": "2026-07-28",
+          "mcp-method": "server/discover"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":\"server-discover-probe-1\",\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"claude-code\",\"title\":\"Claude Code\",\"version\":\"2.1.332\",\"description\":\"Anthropic's agentic coding tool\",\"websiteUrl\":\"https://claude.com/claude-code\"},\"io.modelcontextprotocol/clientCapabilities\":{\"roots\":{\"listChanged\":true},\"elicitation\":{\"form\":{},\"url\":{}},\"extensions\":{\"io.modelcontextprotocol/tasks\":{}}}}}}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"result\":{\"supportedVersions\":[\"2026-07-28\"],\"capabilities\":{\"tools\":{},\"extensions\":{\"io.modelcontextprotocol/tasks\":{}}},\"resultType\":\"complete\",\"ttlMs\":0,\"cacheScope\":\"private\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"agent-drafthold\",\"version\":\"0.0.0\"}}},\"jsonrpc\":\"2.0\",\"id\":\"server-discover-probe-1\"}"
+      }
+    },
+    {
+      "session": 1,
+      "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "headers": {
+          "accept": "application/json, text/event-stream",
+          "content-type": "application/json",
+          "mcp-protocol-version": "2026-07-28",
+          "mcp-method": "tools/list"
+        },
+        "body": "{\"method\":\"tools/list\",\"jsonrpc\":\"2.0\",\"id\":0,\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"claude-code\",\"title\":\"Claude Code\",\"version\":\"2.1.332\",\"description\":\"Anthropic's agentic coding tool\",\"websiteUrl\":\"https://claude.com/claude-code\"},\"io.modelcontextprotocol/clientCapabilities\":{\"roots\":{\"listChanged\":true},\"elicitation\":{\"form\":{},\"url\":{}},\"extensions\":{\"io.modelcontextprotocol/tasks\":{}}}}}}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"result\":{\"tools\":[{\"name\":\"tracker__create_issue\",\"description\":\"Create an issue in the tracker.\",\"inputSchema\":{\"type\":\"object\",\"required\":[\"title\"],\"properties\":{\"body\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"}}},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true},\"_meta\":{\"ai.aatra.gate/upstream\":{\"upstream_id\":\"tracker\",\"tool\":\"create_issue\",\"annotations\":{}}}},{\"name\":\"tracker__list_issues\",\"description\":\"List open issues in the tracker.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true},\"_meta\":{\"ai.aatra.gate/upstream\":{\"upstream_id\":\"tracker\",\"tool\":\"list_issues\",\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}}}},{\"name\":\"gate_draft_status\",\"description\":\"Check a draft the approval gate created. Returns its status, its current arguments, reviewer comments, and the result once it ran.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"draft_id\":{\"type\":\"string\",\"description\":\"The draft id the gate gave you.\"}},\"required\":[\"draft_id\"]},\"annotations\":{\"readOnlyHint\":true,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}},{\"name\":\"gate_draft_wait\",\"description\":\"Wait up to max_seconds (at most 50) for a draft's status to change, then return it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"draft_id\":{\"type\":\"string\",\"description\":\"The draft id the gate gave you.\"},\"max_seconds\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":50}},\"required\":[\"draft_id\"]},\"annotations\":{\"readOnlyHint\":true,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}},{\"name\":\"gate_list_my_drafts\",\"description\":\"List your recent drafts and their status.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"status\":{\"type\":\"string\"},\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":100}}},\"annotations\":{\"readOnlyHint\":true,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}},{\"name\":\"gate_withdraw_draft\",\"description\":\"Withdraw one of your pending drafts so it is never run.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"draft_id\":{\"type\":\"string\",\"description\":\"The draft id the gate gave you.\"},\"reason\":{\"type\":\"string\",\"maxLength\":500}},\"required\":[\"draft_id\"]},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}},{\"name\":\"gate_revise_draft\",\"description\":\"Answer a reviewer's requested changes with new arguments (a new revision). A person still has to approve it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"draft_id\":{\"type\":\"string\",\"description\":\"The draft id the gate gave you.\"},\"args\":{\"type\":\"object\"},\"reply\":{\"type\":\"string\",\"maxLength\":4000}},\"required\":[\"draft_id\",\"args\"]},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}}],\"resultType\":\"complete\",\"ttlMs\":0,\"cacheScope\":\"private\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"agent-drafthold\",\"version\":\"0.0.0\"}}},\"jsonrpc\":\"2.0\",\"id\":0}"
+      }
+    },
+    {
+      "session": 1,
+      "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "headers": {
+          "accept": "application/json, text/event-stream",
+          "content-type": "application/json",
+          "mcp-protocol-version": "2026-07-28",
+          "mcp-method": "tools/call",
+          "mcp-name": "tracker__list_issues"
+        },
+        "body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"tracker__list_issues\",\"arguments\":{},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"claude-code\",\"title\":\"Claude Code\",\"version\":\"2.1.332\",\"description\":\"Anthropic's agentic coding tool\",\"websiteUrl\":\"https://claude.com/claude-code\"},\"io.modelcontextprotocol/clientCapabilities\":{\"roots\":{\"listChanged\":true},\"elicitation\":{\"form\":{},\"url\":{}}},\"claudecode/toolUseId\":\"toolu_01USexX1nK7xSaWzpnvQcWzU\",\"progressToken\":1}},\"jsonrpc\":\"2.0\",\"id\":1}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"[{\\\"number\\\":41,\\\"title\\\":\\\"Login button does nothing on Safari\\\",\\\"state\\\":\\\"open\\\"},{\\\"number\\\":42,\\\"title\\\":\\\"Export to CSV drops the last row\\\",\\\"state\\\":\\\"open\\\"}]\"}],\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"agent-drafthold\",\"version\":\"0.0.0\"}}},\"jsonrpc\":\"2.0\",\"id\":1}"
+      }
+    },
+    {
+      "session": 1,
+      "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "headers": {
+          "accept": "application/json, text/event-stream",
+          "content-type": "application/json",
+          "mcp-protocol-version": "2026-07-28",
+          "mcp-method": "tools/call",
+          "mcp-name": "tracker__create_issue"
+        },
+        "body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"tracker__create_issue\",\"arguments\":{\"title\":\"Safari login regression\",\"body\":\"Related to #41 (Login button does nothing on Safari).\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"claude-code\",\"title\":\"Claude Code\",\"version\":\"2.1.332\",\"description\":\"Anthropic's agentic coding tool\",\"websiteUrl\":\"https://claude.com/claude-code\"},\"io.modelcontextprotocol/clientCapabilities\":{\"roots\":{\"listChanged\":true},\"elicitation\":{\"form\":{},\"url\":{}}},\"claudecode/toolUseId\":\"toolu_01Rqb15oDseBuZJmekjZJYVg\",\"progressToken\":2}},\"jsonrpc\":\"2.0\",\"id\":2}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Draft d_dOv69RSHhfeYzTXGf45lfH created. This action has NOT been executed. A human must approve it: http://localhost:8080/ui/d/d_dOv69RSHhfeYzTXGf45lfH . Check with gate_draft_status {\\\"draft_id\\\":\\\"d_dOv69RSHhfeYzTXGf45lfH\\\"}. Do not retry this call.\"}],\"structuredContent\":{\"message\":\"Draft d_dOv69RSHhfeYzTXGf45lfH created. This action has NOT been executed. A human must approve it: http://localhost:8080/ui/d/d_dOv69RSHhfeYzTXGf45lfH . Check with gate_draft_status {\\\"draft_id\\\":\\\"d_dOv69RSHhfeYzTXGf45lfH\\\"}. Do not retry this call.\",\"draft_id\":\"d_dOv69RSHhfeYzTXGf45lfH\",\"status\":\"pending_approval\",\"executed\":false,\"retry_allowed\":false,\"approval_url\":\"http://localhost:8080/ui/d/d_dOv69RSHhfeYzTXGf45lfH\",\"decide_by\":\"2026-12-01T13:26:42.942Z\",\"tool\":\"tracker__create_issue\",\"draft\":\"new\"},\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"agent-drafthold\",\"version\":\"0.0.0\"}}},\"jsonrpc\":\"2.0\",\"id\":2}"
+      }
+    },
+    {
+      "session": 1,
+      "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "headers": {
+          "accept": "application/json, text/event-stream",
+          "content-type": "application/json",
+          "mcp-protocol-version": "2026-07-28",
+          "mcp-method": "tools/call",
+          "mcp-name": "gate_draft_status"
+        },
+        "body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"gate_draft_status\",\"arguments\":{\"draft_id\":\"d_dOv69RSHhfeYzTXGf45lfH\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"claude-code\",\"title\":\"Claude Code\",\"version\":\"2.1.332\",\"description\":\"Anthropic's agentic coding tool\",\"websiteUrl\":\"https://claude.com/claude-code\"},\"io.modelcontextprotocol/clientCapabilities\":{\"roots\":{\"listChanged\":true},\"elicitation\":{\"form\":{},\"url\":{}}},\"claudecode/toolUseId\":\"toolu_01F8PmK65zDv3YQgmQNBdT4d\",\"progressToken\":3}},\"jsonrpc\":\"2.0\",\"id\":3}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Draft d_dOv69RSHhfeYzTXGf45lfH is pending. It has NOT been executed. Do not retry the original call.\"}],\"structuredContent\":{\"message\":\"Draft d_dOv69RSHhfeYzTXGf45lfH is pending. It has NOT been executed. Do not retry the original call.\",\"retry_allowed\":false,\"draft_id\":\"d_dOv69RSHhfeYzTXGf45lfH\",\"status\":\"pending\",\"revision\":1,\"tool\":\"tracker__create_issue\",\"decide_by\":\"2026-12-01T13:26:42.942Z\",\"created_at\":\"2026-11-28T13:26:42.937Z\",\"args\":{\"body\":\"Related to #41 (Login button does nothing on Safari).\",\"title\":\"Safari login regression\"},\"comments\":[]},\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"agent-drafthold\",\"version\":\"0.0.0\"}}},\"jsonrpc\":\"2.0\",\"id\":3}"
+      }
+    },
+    {
+      "session": 2,
+      "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "headers": {
+          "accept": "application/json, text/event-stream",
+          "content-type": "application/json",
+          "mcp-protocol-version": "2026-07-28",
+          "mcp-method": "server/discover"
+        },
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":\"server-discover-probe-1\",\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"claude-code\",\"title\":\"Claude Code\",\"version\":\"2.1.332\",\"description\":\"Anthropic's agentic coding tool\",\"websiteUrl\":\"https://claude.com/claude-code\"},\"io.modelcontextprotocol/clientCapabilities\":{\"roots\":{\"listChanged\":true},\"elicitation\":{\"form\":{},\"url\":{}},\"extensions\":{\"io.modelcontextprotocol/tasks\":{}}}}}}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"result\":{\"supportedVersions\":[\"2026-07-28\"],\"capabilities\":{\"tools\":{},\"extensions\":{\"io.modelcontextprotocol/tasks\":{}}},\"resultType\":\"complete\",\"ttlMs\":0,\"cacheScope\":\"private\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"agent-drafthold\",\"version\":\"0.0.0\"}}},\"jsonrpc\":\"2.0\",\"id\":\"server-discover-probe-1\"}"
+      }
+    },
+    {
+      "session": 2,
+      "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "headers": {
+          "accept": "application/json, text/event-stream",
+          "content-type": "application/json",
+          "mcp-protocol-version": "2026-07-28",
+          "mcp-method": "tools/list"
+        },
+        "body": "{\"method\":\"tools/list\",\"jsonrpc\":\"2.0\",\"id\":0,\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"claude-code\",\"title\":\"Claude Code\",\"version\":\"2.1.332\",\"description\":\"Anthropic's agentic coding tool\",\"websiteUrl\":\"https://claude.com/claude-code\"},\"io.modelcontextprotocol/clientCapabilities\":{\"roots\":{\"listChanged\":true},\"elicitation\":{\"form\":{},\"url\":{}},\"extensions\":{\"io.modelcontextprotocol/tasks\":{}}}}}}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"result\":{\"tools\":[{\"name\":\"tracker__create_issue\",\"description\":\"Create an issue in the tracker.\",\"inputSchema\":{\"type\":\"object\",\"required\":[\"title\"],\"properties\":{\"body\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"}}},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true},\"_meta\":{\"ai.aatra.gate/upstream\":{\"upstream_id\":\"tracker\",\"tool\":\"create_issue\",\"annotations\":{}}}},{\"name\":\"tracker__list_issues\",\"description\":\"List open issues in the tracker.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true},\"_meta\":{\"ai.aatra.gate/upstream\":{\"upstream_id\":\"tracker\",\"tool\":\"list_issues\",\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}}}},{\"name\":\"gate_draft_status\",\"description\":\"Check a draft the approval gate created. Returns its status, its current arguments, reviewer comments, and the result once it ran.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"draft_id\":{\"type\":\"string\",\"description\":\"The draft id the gate gave you.\"}},\"required\":[\"draft_id\"]},\"annotations\":{\"readOnlyHint\":true,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}},{\"name\":\"gate_draft_wait\",\"description\":\"Wait up to max_seconds (at most 50) for a draft's status to change, then return it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"draft_id\":{\"type\":\"string\",\"description\":\"The draft id the gate gave you.\"},\"max_seconds\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":50}},\"required\":[\"draft_id\"]},\"annotations\":{\"readOnlyHint\":true,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}},{\"name\":\"gate_list_my_drafts\",\"description\":\"List your recent drafts and their status.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"status\":{\"type\":\"string\"},\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":100}}},\"annotations\":{\"readOnlyHint\":true,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}},{\"name\":\"gate_withdraw_draft\",\"description\":\"Withdraw one of your pending drafts so it is never run.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"draft_id\":{\"type\":\"string\",\"description\":\"The draft id the gate gave you.\"},\"reason\":{\"type\":\"string\",\"maxLength\":500}},\"required\":[\"draft_id\"]},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}},{\"name\":\"gate_revise_draft\",\"description\":\"Answer a reviewer's requested changes with new arguments (a new revision). A person still has to approve it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"draft_id\":{\"type\":\"string\",\"description\":\"The draft id the gate gave you.\"},\"args\":{\"type\":\"object\"},\"reply\":{\"type\":\"string\",\"maxLength\":4000}},\"required\":[\"draft_id\",\"args\"]},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":false}}],\"resultType\":\"complete\",\"ttlMs\":0,\"cacheScope\":\"private\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"agent-drafthold\",\"version\":\"0.0.0\"}}},\"jsonrpc\":\"2.0\",\"id\":0}"
+      }
+    },
+    {
+      "session": 2,
+      "request": {
+        "method": "POST",
+        "path": "/mcp",
+        "headers": {
+          "accept": "application/json, text/event-stream",
+          "content-type": "application/json",
+          "mcp-protocol-version": "2026-07-28",
+          "mcp-method": "tools/call",
+          "mcp-name": "gate_draft_status"
+        },
+        "body": "{\"method\":\"tools/call\",\"params\":{\"name\":\"gate_draft_status\",\"arguments\":{\"draft_id\":\"d_dOv69RSHhfeYzTXGf45lfH\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"claude-code\",\"title\":\"Claude Code\",\"version\":\"2.1.332\",\"description\":\"Anthropic's agentic coding tool\",\"websiteUrl\":\"https://claude.com/claude-code\"},\"io.modelcontextprotocol/clientCapabilities\":{\"roots\":{\"listChanged\":true},\"elicitation\":{\"form\":{},\"url\":{}}},\"claudecode/toolUseId\":\"toolu_01Dq5akMNpqikqSm2byaAtga\",\"progressToken\":1}},\"jsonrpc\":\"2.0\",\"id\":1}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Draft d_dOv69RSHhfeYzTXGf45lfH was approved and executed (succeeded). The result is in structuredContent.result.\"}],\"structuredContent\":{\"message\":\"Draft d_dOv69RSHhfeYzTXGf45lfH was approved and executed (succeeded). The result is in structuredContent.result.\",\"retry_allowed\":false,\"draft_id\":\"d_dOv69RSHhfeYzTXGf45lfH\",\"status\":\"succeeded\",\"revision\":1,\"tool\":\"tracker__create_issue\",\"decide_by\":\"2026-12-01T13:26:42.942Z\",\"created_at\":\"2026-11-28T13:26:42.937Z\",\"args\":{\"body\":\"Related to #41 (Login button does nothing on Safari).\",\"title\":\"Safari login regression\"},\"comments\":[],\"result\":{\"content\":[{\"text\":\"{\\\"number\\\":43,\\\"url\\\":\\\"https://tracker.example/issues/43\\\"}\",\"type\":\"text\"}]}},\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"agent-drafthold\",\"version\":\"0.0.0\"}}},\"jsonrpc\":\"2.0\",\"id\":1}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Only what the image needs: package manifests and source. Never local secrets or state.
+**/node_modules
+**/coverage
+**/test
+**/.demo
+**/.env
+**/.env.*
+.git
+docs
+spikes
+deploy
+scripts
+*.log

@@ -1,0 +1,33 @@
+name: Something is wrong
+description: Drafthold does not work as you expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please remove tokens, addresses and customer text before you paste anything.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: textarea
+    id: config
+    attributes:
+      label: The tool and the rules in your config (secrets removed)
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines (secrets removed)
+      description: "`docker compose -f deploy/docker-compose.yml logs gate`"
+      render: shell

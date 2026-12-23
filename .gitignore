@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+*.log
+.DS_Store
+*.tgz
+.vitest/
+.secrets-scan/
+.image-scan/
+.demo/
+!.env.example
+# Your own setup from docs/your-own-tool.md
+deploy/my-tools.yml
+deploy/servers/
+deploy/shared/

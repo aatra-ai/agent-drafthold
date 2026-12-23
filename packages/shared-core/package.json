@@ -1,0 +1,11 @@
+{
+  "name": "@aatra/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Canonical JSON (RFC 8785), hashing and fail-closed redaction, shared by Aatra tools.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT"
+}
