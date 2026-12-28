@@ -88,17 +88,20 @@ export function renderTemplate(v: unknown, draftId: string): unknown {
   return v;
 }
 
-/** Appends the rendered marker to its string arg, or sets it when absent; any other value is left alone. */
+/**
+ * Appends the rendered marker to its string arg. A missing arg stays missing: on a tool that edits a record,
+ * setting it would replace the stored text (#11). Any other value is left alone too. Such a call is not
+ * `embedded`, so "not found" never allows its retry (M11 D4).
+ */
 export function embedMarker(
   args: Record<string, unknown>,
   marker: MarkerConfig | null,
   draftId: string,
 ): { args: Record<string, unknown>; embedded: boolean } {
   if (!marker) return { args, embedded: false };
-  const text = marker.format.replaceAll("{draft_id}", draftId);
   const cur = args[marker.path];
-  if (cur === undefined) return { args: { ...args, [marker.path]: text.trim() }, embedded: true };
   if (typeof cur !== "string") return { args, embedded: false };
+  const text = marker.format.replaceAll("{draft_id}", draftId);
   return { args: { ...args, [marker.path]: cur + text }, embedded: true };
 }
 
