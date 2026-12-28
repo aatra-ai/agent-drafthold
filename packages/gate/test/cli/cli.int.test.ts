@@ -500,6 +500,15 @@ describe("M15 CLI and ops", () => {
     expect(r.code).toBe(1);
     expect(r.err).toMatch(/server/);
     expect(r.err + r.out).not.toContain("SuperSecretValue42");
+    // #12: a deny reason that agents will not see is a warning; the file is still valid.
+    const worded = writeConfig(
+      "worded.yaml",
+      "server:\n  public_url: http://127.0.0.1\ndatabase_url: postgres://h/db\npolicies:\n  - { id: no-deletes, action: deny, reason: This prevents data loss }\n",
+    );
+    const warned = await cli(["config", "check", "--config", worded]);
+    expect(warned.code).toBe(0);
+    expect(warned.err).toMatch(/Config is valid/);
+    expect(warned.err).toMatch(/Warning: .*no-deletes/);
     const missing = await cli(["config", "check", "--config", join(dir, "nope.yaml")]);
     expect(missing.code).toBe(1);
     expect(missing.err).toMatch(/not found|cannot be read/i);

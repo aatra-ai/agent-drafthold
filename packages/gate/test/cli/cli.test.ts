@@ -6,6 +6,7 @@ import { parseConfig } from "@drafthold/core";
 import { describe, expect, it } from "vitest";
 import { parseCli } from "../../src/cli/args.ts";
 import {
+  configWarnings,
   diffSnapshots,
   parseSnapshot,
   restartDecision,
@@ -264,5 +265,30 @@ describe("M16 write lanes", () => {
         {},
       ),
     ).toThrow(/write_concurrency/);
+  });
+});
+
+describe("#12 config warnings", () => {
+  const withPolicies = (rules: string) =>
+    parseConfig(`server:\n  public_url: https://g.example.com\ndatabase_url: postgres://h/db\npolicies:\n${rules}`, {});
+
+  it.each(["This is not secure", "Safety is GUARANTEED by people", "This prevents data loss"])(
+    "names the deny rule whose reason agents will not see: %s",
+    (reason) => {
+      const w = configWarnings(withPolicies(`  - { id: no-deletes, action: deny, reason: "${reason}" }\n`));
+      expect(w).toHaveLength(1);
+      expect(w[0]).toContain("no-deletes");
+      expect(w[0]).toContain('"guaranteed", "secure" or "prevents"');
+      // Config messages never repeat a value (M15 D2).
+      expect(w[0]).not.toContain(reason);
+    },
+  );
+
+  it("is silent for a reason that is shown, a rule without one, and a rule that does not deny", () => {
+    const rules =
+      '  - { id: a, match: { tool: gh__a }, action: deny, reason: "Ask the security team" }\n' +
+      "  - { id: b, match: { tool: gh__b }, action: deny }\n" +
+      '  - { id: c, action: draft, reason: "This prevents data loss" }\n';
+    expect(configWarnings(withPolicies(rules))).toEqual([]);
   });
 });

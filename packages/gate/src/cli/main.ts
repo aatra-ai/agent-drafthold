@@ -13,6 +13,7 @@ import { createConnections } from "../connections/index.ts";
 import { getDraft } from "../db/repos.ts";
 import { withTenantTx } from "../db/tx.ts";
 import {
+  configWarnings,
   diffSnapshots,
   parseSnapshot,
   restartDecision,
@@ -151,6 +152,7 @@ async function runRole(role: Role, cmd: { config?: string }, io: CliIo): Promise
   const config = loadConfig(cmd, io);
   const keyring = keyringFromEnv(io.env);
   const log = jsonLog(io, role);
+  for (const w of configWarnings(config)) log("warn", w);
   // M14 D7: export only when an OTLP endpoint is set; started first so the gate's tracer and meters use it.
   const telemetry = startTelemetry({
     role,
@@ -196,6 +198,7 @@ async function run(cmd: Command, io: CliIo): Promise<number> {
       io.err(
         `Config is valid: ${configTenants(config).length} tenant(s), ${config.agents.length} agent(s), ${config.approvers.length} approver(s), ${config.upstreams.length} upstream(s), ${config.policies.length} policy rule(s).\n`,
       );
+      for (const w of configWarnings(config)) io.err(`Warning: ${w}\n`);
       return 0;
     }
     case "migrate": {

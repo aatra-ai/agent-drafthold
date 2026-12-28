@@ -125,7 +125,7 @@ approvers:
   - { id: ann, tenant: acme, user_id: ann, auth: { kind: bearer, token_hash: "${sha(ANN)}" } }
   - { id: gus, tenant: globex, user_id: gus, auth: { kind: bearer, token_hash: "${sha(GUS)}" } }
 upstreams:
-  - { id: gh, tenant: acme, transport: http, url: "${acme.url}", auth: { mode: none }, trust: trusted }
+  - { id: gh, tenant: acme, transport: http, url: "${acme.url}", auth: { mode: none }, trust: trusted, tools: { send_email: { side_effect_class: external-communication } } }
   - { id: gx, tenant: globex, transport: http, url: "${globex.url}", auth: { mode: none }, trust: trusted }
 `,
       {},
@@ -546,5 +546,19 @@ describe("M9b approval UI rebuild", () => {
     } finally {
       await db.owner.query("GRANT SELECT ON attempts TO gate_app");
     }
+  });
+});
+
+describe("#12 who set the risk", () => {
+  it("the draft page says who set the risk: the operator's config, or Drafthold", async () => {
+    const b = new Browser();
+    await b.login(ANN);
+    const about = async (id: DraftId) =>
+      (await b.page(`/ui/d/${id}`)).doc.querySelector("#tool-h")?.closest("section")?.textContent ?? "";
+    const set = await about(await draft(bot, "gh__send_email", { to: "a@example.com", subject: "risk source" }));
+    expect(set).toContain("Set by your operator.");
+    const derived = await about(await draft(bot, "gh__create_issue", { title: "risk source" }));
+    expect(derived).toContain("Worked out by Drafthold.");
+    expect(derived).not.toContain("Set by your operator.");
   });
 });

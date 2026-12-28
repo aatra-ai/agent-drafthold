@@ -46,6 +46,7 @@ function view(theme: "light" | "dark"): DraftView {
     },
     upstreamId: "mail",
     annotations: { openWorldHint: true },
+    riskSource: "gate",
     toolDescription: "Send an email from the support address.",
     toolChanged: false,
     revisions: [

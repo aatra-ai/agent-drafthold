@@ -528,6 +528,7 @@ export function mountUi(app: Hono, deps: UiDeps): void {
         draft: toSummary(d),
         upstreamId: String(d.tool).split("__")[0] ?? "",
         annotations: d.tool_definition?.annotations ?? {},
+        riskSource: riskSource(deps.config, a.tenantId, String(d.tool), String(d.side_effect_class)),
         toolDescription: typeof d.tool_definition?.description === "string" ? d.tool_definition.description : null,
         toolChanged: d.tool_changed === true,
         revisions: d.revisions.map((r) => ({
@@ -919,4 +920,16 @@ function toEvent(r: AuditRow): EventView {
     draftId: r.draft_id ?? null,
     payload: r.payload,
   };
+}
+
+/**
+ * Who set the risk a draft was held with (#12). The draft stores the class but not its source, so it is read
+ * from the config: null when the config sets another class now, as the draft may be older than that setting.
+ */
+function riskSource(config: GateConfig, tenantId: string, tool: string, heldAs: string): "operator" | "gate" | null {
+  const at = tool.indexOf("__");
+  const up = config.upstreams.find((u) => u.tenant === tenantId && u.id === tool.slice(0, at));
+  const set = up?.tools[tool.slice(at + 2)]?.side_effect_class;
+  if (set === undefined) return "gate";
+  return set === heldAs ? "operator" : null;
 }
