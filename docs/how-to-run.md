@@ -414,7 +414,7 @@ upstreams:
     write_concurrency: 1                    # 1 = one write at a time (default); up to 32 lanes, each with its own worker slot
     tools:
       create_issue:
-        marker: { path: body, format: "\n\n<!-- gate:{draft_id} -->" }
+        marker: { path: body, format: "\n\n<!-- gate:{draft_id} -->" }  # added only when the call has a body
         probe: { tool: search_issues, args: { q: "gate:{draft_id}" }, match: "$.items[0]", authoritative: true }
 
 policies:                                   # first match wins; no match = draft

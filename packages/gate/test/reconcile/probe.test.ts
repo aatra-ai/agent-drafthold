@@ -24,16 +24,14 @@ describe("M11 markers", () => {
     });
   });
 
-  it("M11-1: a marker is appended to a string arg, set when absent, and left alone otherwise", () => {
+  it("M11-1: a marker is appended to a string arg, and any other value is left alone", () => {
     const m = { path: "body", format: "\n\n<!-- gate:{draft_id} -->" };
     expect(embedMarker({ title: "t", body: "Hello" }, m, ID)).toEqual({
       args: { title: "t", body: `Hello\n\n<!-- gate:${ID} -->` },
       embedded: true,
     });
-    expect(embedMarker({ title: "t" }, m, ID)).toEqual({
-      args: { title: "t", body: `<!-- gate:${ID} -->` },
-      embedded: true,
-    });
+    // Test change (#11): a missing arg used to be set to the marker, which on an edit replaces the stored text.
+    expect(embedMarker({ title: "t" }, m, ID)).toEqual({ args: { title: "t" }, embedded: false });
     expect(embedMarker({ body: 5 }, m, ID)).toEqual({ args: { body: 5 }, embedded: false });
     expect(embedMarker({ body: "x" }, null, ID)).toEqual({ args: { body: "x" }, embedded: false });
   });

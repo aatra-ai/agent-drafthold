@@ -64,5 +64,5 @@ policies:
 ## Good to know
 
 - `issue_write` both creates and edits issues, so both are held. To let the agent do one of them without asking, add a rule on the argument, for example `args: method == "create"`.
-- Do not put a `marker` on `issue_write`. When a call has no `body`, the marker becomes the body, and on an edit that would replace the text of the issue.
+- The `marker` is added only to a call that has a `body`. A call without one is sent as it is, so an edit that leaves the text alone does not replace it.
 - The tool names come from GitHub's documentation in December 2026. Check them against the list your agent sees.

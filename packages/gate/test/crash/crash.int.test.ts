@@ -91,8 +91,8 @@ async function waitStatus(id: string, want: string[], ms = 60_000): Promise<stri
   }
 }
 
-async function approvedDraft(title: string): Promise<DraftId> {
-  const r = await bot.callTool({ name: "gh__create_issue", arguments: { title } });
+async function approvedDraft(title: string, args: Record<string, unknown> = {}): Promise<DraftId> {
+  const r = await bot.callTool({ name: "gh__create_issue", arguments: { title, ...args } });
   const id = (r.structuredContent as { draft_id: string }).draft_id as DraftId;
   const cfg = parseConfig(yaml, {});
   const out = await withTenantTx(db.app, "acme", (c) =>
@@ -202,7 +202,8 @@ describe("M11 crash harness (V5 b with a marker probe)", () => {
     expect(probeYaml).toContain("probe:");
     for (let i = 0; i < ITERATIONS; i++) {
       const title = `crash probe ${i} ${Date.now()}`;
-      const id = await approvedDraft(title);
+      // The marker needs a body to be added to (#11).
+      const id = await approvedDraft(title, { body: "Hello" });
       const first = startWorker("in_dispatch_after_send", probeYaml);
       expect(await first.reached).toBe("in_dispatch_after_send");
       await kill(first.child);

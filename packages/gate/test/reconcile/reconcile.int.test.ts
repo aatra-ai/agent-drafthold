@@ -400,6 +400,21 @@ describe("M11 reconciler", () => {
     expect((await reconRows(id))[0]).toMatchObject({ outcome: "not_found" });
   });
 
+  it("#11: a call without the marked argument is sent without it, and not found never allows a retry", async () => {
+    // Sent as approved: on a tool that edits a record, a body holding only the marker would replace the text.
+    const sent = await draftAndApprove("gh__create_doc", { title: "no body, sent" });
+    expect(await waitStatus(sent, ["succeeded", "failed", "unknown"])).toBe("succeeded");
+    expect(
+      up.calls.filter((c) => (c.arguments as { title?: string }).title === "no body, sent").map((c) => c.arguments),
+    ).toEqual([{ title: "no body, sent" }]);
+    // Without a marker, "not found" proves nothing, so a person decides.
+    up.dropCalls({ before: ["create_doc"], once: true });
+    const lost = await draftAndApprove("gh__create_doc", { title: "no body, lost" });
+    expect(await waitQueued(lost)).toBe("unknown");
+    expect((await reconRows(lost))[0]).toMatchObject({ outcome: "not_found" });
+    expect((await attempts(lost)).length).toBe(1);
+  });
+
   it("M11-12: separation of duties applies to reconcile actions too", async () => {
     up.dropCalls({ after: ["post_note"] });
     let id: DraftId;
