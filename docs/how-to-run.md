@@ -433,6 +433,8 @@ observability:
 
 Check a file without starting anything: `drafthold config check --config drafthold.yaml` (prints error paths, never values).
 
+A deny `reason` that contains "guaranteed", "secure" or "prevents" is not shown to agents; they get a standard reason instead. `config check` and the startup log warn about it.
+
 ---
 
 ## 8. Operations

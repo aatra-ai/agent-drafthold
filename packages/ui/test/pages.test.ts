@@ -93,6 +93,7 @@ function draftView(status: string, over: Partial<DraftView> = {}): DraftView {
     draft: draft({ status }),
     upstreamId: "tracker",
     annotations: { destructiveHint: true, openWorldHint: true },
+    riskSource: "gate",
     toolDescription: `Create an issue. ${EVIL}`,
     toolChanged: status === "blocked_tool_changed",
     revisions: [
@@ -514,6 +515,18 @@ describe("M9b pages", () => {
     expect(order).toBeGreaterThan(0);
     expect(order).toBeLessThan(page.__html.indexOf('id="activity-h"'));
     expect(page.__html.indexOf('id="what-h"')).toBeLessThan(order);
+  });
+
+  it("#12: the risk names who set it, and names nobody when that is not known", () => {
+    const about = (riskSource: DraftView["riskSource"]) =>
+      doc(draftPage(draftView("pending", { riskSource })))
+        .querySelector("#tool-h")
+        ?.closest("section")?.textContent ?? "";
+    expect(about("operator")).toContain("Set by your operator.");
+    expect(about("gate")).toContain("Worked out by Drafthold.");
+    expect(about("gate")).not.toContain("operator");
+    expect(about(null)).toContain("Changes data.");
+    expect(about(null)).not.toMatch(/Set by|Worked out by/);
   });
 
   it("M9b-11: the decision forms keep their fields: one decision id per page, the revision, and the edit mode", () => {

@@ -1,6 +1,21 @@
 // Pure checks behind the CLI (M15): the restart rule, tool snapshots and their diff, and token output.
 import { createHash } from "node:crypto";
+import type { GateConfig } from "@drafthold/core";
+import { reasonIsShown } from "../server/text.ts";
 import type { DraftStatus } from "../state/machine.ts";
+
+/**
+ * What is valid in the config but will not do what it says (#12). Shown by `config check` and logged when a
+ * role starts. Like config errors, a warning names the place and never repeats the value (M15 D2).
+ */
+export function configWarnings(config: GateConfig): string[] {
+  return config.policies
+    .filter((r) => r.action === "deny" && r.reason !== undefined && !reasonIsShown(r.reason))
+    .map(
+      (r) =>
+        `policy rule ${r.id}: agents will not see its reason, because it contains "guaranteed", "secure" or "prevents". They get a standard reason instead. Reword it to have it shown.`,
+    );
+}
 
 /**
  * Whether `drafthold restart` may re-run a draft (M15 D8, HLD 5.7). Only an approved draft that never

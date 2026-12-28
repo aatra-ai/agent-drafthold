@@ -6,6 +6,11 @@ const NEEDS_APPROVAL = "it needs human approval, which this gate does not offer 
 const DEFAULT_DENY = "the gate's policy does not allow it";
 const BANNED = /\b(guaranteed|secure|prevents)\b/i;
 
+/** Whether an operator's deny reason passes the wording rule (gate invariant 14); if not, agents get a fixed one. */
+export function reasonIsShown(reason: string): boolean {
+  return !BANNED.test(reason);
+}
+
 /** The refusal result for `deny`, and for `draft` and `confirm` before M7 (D8, D9). */
 export function refusalResult(r: {
   readonly ruleId: string;
@@ -14,7 +19,7 @@ export function refusalResult(r: {
 }): CallToolResult {
   // An operator's reason is shown only if it passes the wording rule (gate invariant 14).
   const own = r.reason?.trim();
-  const reason = r.kind === "needs_approval" ? NEEDS_APPROVAL : own && !BANNED.test(own) ? own : DEFAULT_DENY;
+  const reason = r.kind === "needs_approval" ? NEEDS_APPROVAL : own && reasonIsShown(own) ? own : DEFAULT_DENY;
   const text = `This call was NOT run: ${reason}. Policy rule: ${r.ruleId}. Do not retry it unchanged; change the arguments or stop.`;
   return {
     content: [{ type: "text", text }],

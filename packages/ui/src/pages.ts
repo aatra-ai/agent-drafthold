@@ -277,6 +277,8 @@ export interface DraftView {
   readonly draft: DraftSummary;
   readonly upstreamId: string;
   readonly annotations: Record<string, unknown>;
+  /** Who set the risk: the operator's config, or the gate from the tool's definition; null when not known (#12). */
+  readonly riskSource: "operator" | "gate" | null;
   readonly toolDescription: string | null;
   readonly toolChanged: boolean;
   readonly revisions: readonly RevisionView[];
@@ -370,7 +372,11 @@ export function draftPage(o: DraftView): Html {
     ],
   )}</div></section>
 <section class="card" aria-labelledby="tool-h"><div class="card-head"><h2 id="tool-h">About this tool</h2></div><div class="card-body stack">
-<p>${riskChip(risk)}</p><p class="small">${risk.detail} <span class="muted">Set by your operator.</span></p>
+<p>${riskChip(risk)}</p><p class="small">${risk.detail}${
+    o.riskSource
+      ? html` <span class="muted">${o.riskSource === "operator" ? "Set by your operator." : "Worked out by Drafthold."}</span>`
+      : null
+  }</p>
 ${risk.hints.length ? html`<ul class="small muted">${risk.hints.map((h) => html`<li>${h}</li>`)}</ul>` : null}
 ${
   o.toolDescription !== null
